@@ -92,11 +92,6 @@ export function montar(alvo,mod,d,marca,{mudou,recarregar,toast,nomes}){
     if(c.se&&!c.se(d,marca))continue;
     if(c.tipo==='pessoas'){alvo.append(el('h2',{className:'titulo',textContent:c.titulo}),pessoas(d,marca,mudou,toast));continue}
     if(c.tipo==='unidades'){alvo.append(el('h2',{className:'titulo',textContent:c.titulo}),unidades(d,c.max,mudou));continue}
-    if(c.tipo==='empresa'){
-      const bs=['interplan','interpet'].map(k=>el('button',{type:'button',className:'aba',textContent:EMP[k][0]})),pinta=()=>bs.forEach((b,i)=>b.setAttribute('aria-pressed',(d.e==='interpet')===(i===1)));
-      bs.forEach((b,i)=>b.onclick=()=>{d.e=i?'interpet':'interplan';mudou()});pinta();fim.push(pinta);
-      const gr=el('div',{className:'acoes',role:'group',ariaLabel:c.rotulo},...bs);alvo.append(el('div',{className:'campo'},el('span',{className:'rotulo',textContent:c.rotulo}),gr));continue;
-    }
     if(c.tipo==='legenda'){
       const t=el('textarea',{rows:9,readOnly:true,ariaLabel:'Texto do post'}),b=el('button',{type:'button',className:'botao contorno pequeno',textContent:'Copiar texto'});
       b.onclick=async()=>{try{await navigator.clipboard.writeText(t.value);toast('Texto copiado')}catch(e){t.select();toast('Selecionado: use Ctrl+C')}};
@@ -113,7 +108,7 @@ export function montar(alvo,mod,d,marca,{mudou,recarregar,toast,nomes}){
       if(c.gravar){fim.push(()=>{if(document.activeElement!==e)e.value=c.ler(d,marca)});e.onblur=()=>{e.value=c.ler(d,marca)}}
       if(c.sugestoes&&nomes){
         const dl=el('datalist',{id:id+'-lista'});e.setAttribute('list',dl.id);alvo.append(dl);
-        nomes().then(ps=>{dl.replaceChildren(...ps.map(p=>el('option',{value:p.n})));e.addEventListener('input',()=>{const p=ps.find(x=>x.n===e.value);if(p&&d.e){d.e=p.e||'interplan';mudou()}})}).catch(()=>{});
+        nomes().then(ps=>dl.replaceChildren(...ps.map(p=>el('option',{value:p.n})))).catch(()=>{});
       }
       e.oninput=()=>{if(c.tipo==='numero')e.value=e.value.replace(/\D/g,'');c.gravar?c.gravar(d,marca,e.value):d[c.id]=e.value;mudou()};
     }

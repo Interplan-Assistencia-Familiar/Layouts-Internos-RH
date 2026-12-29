@@ -50,7 +50,11 @@ function formulario(){
   desenhar();
 }
 /* sugestões de nome: listas deste mês e do próximo */
-async function nomesDoMes(){const m=new Date().getMonth();return (await Promise.all([m,(m+1)%12].map(x=>banco.lerLista(marca+'_'+dois(x+1))))).flat().filter(p=>p.n.trim())}
+async function nomesDoMes(){
+  const m=new Date().getMonth(),grupo=marca==='interplan'||marca==='interpet',lista=grupo?'interplan':marca; /* as duas dividem a mesma lista */
+  const ps=(await Promise.all([m,(m+1)%12].map(x=>banco.lerLista(lista+'_'+dois(x+1))))).flat();
+  return ps.filter(p=>p.n.trim()&&(!grupo||(p.e||'interplan')===marca));
+}
 function agendarRascunho(){if(!d)return;const {pessoas,...r}=structuredClone(d),id=mod.id;banco.salvarRascunho(id,r).catch(()=>{})}
 async function abrirDados(base){
   const minha=++vez;if(pararLista){pararLista();pararLista=null}

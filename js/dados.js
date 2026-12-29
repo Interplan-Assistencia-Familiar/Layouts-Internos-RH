@@ -20,10 +20,14 @@ export function observarLogin(cb){
     if(!u)return cb(null);
     /* fica de olho no perfil: se o acesso for bloqueado, a pessoa sai na hora */
     parar=onSnapshot(doc(db,'usuarios',u.uid),s=>{
+      if(!s.exists()&&s.metadata.fromCache)return cb({erro:'Sem conexão com o banco de dados. Confira a internet e tente de novo.'});
       const p=s.data();
       if(!p||p.ativo!==true)return cb({erro:'Seu acesso ainda não foi liberado. Fale com o administrador do sistema.'});
       cb({uid:u.uid,email:u.email,nome:p.nome,papel:p.papel});
-    },()=>cb({erro:'Não foi possível confirmar seu acesso. Tente de novo em instantes.'}));
+    },e=>{
+      console.error('Leitura do perfil:',e.code,e.message);
+      cb({erro:e.code==='permission-denied'?'O banco recusou a leitura do seu perfil. O administrador precisa publicar as regras do arquivo firestore.rules no Firebase.':'Não foi possível confirmar seu acesso. Tente de novo em instantes.'});
+    });
   });
 }
 export async function entrar(email,senha){

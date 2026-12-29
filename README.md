@@ -10,6 +10,8 @@ Sistema do RH que reúne a geração de artes num lugar só, com login. A pessoa
 | Carta aniversariante | pronta: sugere os nomes das listas de aniversariantes |
 | Festinhas | pronta: de uma a quatro unidades por arte |
 
+Em Tempo de casa, Carta e Festinhas, Interplan e Interpet saem separadas, cada uma na sua cor. Em Aniversários, as duas continuam na mesma arte.
+
 As duas cartas saem **só em PDF**, para a gráfica: A4 com 3 mm de sangria, marcas de corte e de registro. A imagem vai a 300 dpi, em RGB.
 
 Nos textos, o que fica *entre asteriscos* sai em destaque.

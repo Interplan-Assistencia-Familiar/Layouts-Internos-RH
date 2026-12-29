@@ -1,5 +1,5 @@
 /* Dia de Festa · 1200×1800 (layout do Jones, dez/2026) */
-import {MARCAS,GRUPO,MESES} from '../marcas.js';
+import {MARCAS,SEPARADAS,SO_INTERPLAN,MESES} from '../marcas.js';
 import {fonte,largura,logo,proporcao,slug,IMG,tem,paragrafos,escrever,brilho,automatico,porLargura} from '../base.js';
 import {LOGOS} from '../logos.js';
 import {FESTA} from '../letreiros.js';
@@ -19,7 +19,7 @@ function pano(g,marca){ /* tecido na cor da marca, com o símbolo ao fundo */
   for(let i=0;i<70;i++){g.save();g.translate(r()*W,r()*H);g.rotate(r()*3);g.globalAlpha=.2+r()*.4;g.fillStyle=r()>.5?'#D9B55B':'#A98534';g.fillRect(0,0,3+r()*5,10+r()*22);g.restore()}
 }
 export default {
-  id:'festinhas',nome:'Festinhas',empresas:GRUPO,formatos:FMT,
+  id:'festinhas',nome:'Festinhas',empresas:SEPARADAS,nomes:SO_INTERPLAN,formatos:FMT,
   padrao:()=>({mes:new Date().getMonth(),unidades:[{u:'',d:'',h:''}]}),
   campos:[
     {id:'mes',rotulo:'Mês',tipo:'mes'},

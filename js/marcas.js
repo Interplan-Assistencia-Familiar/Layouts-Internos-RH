@@ -9,6 +9,10 @@ export const MARCAS={
     claro:{bg:'#CFD5D2',cartao:'#CDD3D0',ink:'#1A5C2D',barra:'#69C52F',barraTxt:'#fff',mes:'#69C52F',linha:'#1A5C2D',
       logo:{'#c7c6c6':'#1A5C2D','#026838':'#1A5C2D'},folha:'#69C52F',contorno:'#fff',
       logoPet:{'#a78dc1':'#1A5C2D','#e0daed':'#8DB898'},iconePet:{'#a78dc1':'#1A5C2D','#e0daed':'#fff'}}},
+  /* Interpet sozinha, no lilás da marca: cartas e festinhas (em Aniversários ela sai junto com a Interplan) */
+  interpet:{nome:'Interpet',logoW:651,simbolo:{idx:[0,1,2,3],box:[0,0,404,407]},fundo:{w:.95,x:.38,y:.42},
+    escuro:{bg:['#6A4F8C','#3A2952'],brilho:'rgba(190,160,225,.32)',ink:'#fff',barra:'#A78DC1',barraTxt:'#fff',mes:'#D2C0EA',linha:'rgba(255,255,255,.85)',
+      logo:{'#a78dc1':'#fff','#e0daed':'rgba(255,255,255,.4)'},icone:{'#a78dc1':'#fff','#e0daed':'#A78DC1'}}},
   amax:{nome:'Amax',logoW:500,simbolo:{idx:[0],box:[1085,0,556,510],corte:[[1130,520],[1230,330],[1230,-10],[1660,-10],[1660,520]]},fundo:{w:1.45,x:-.25,y:.62},
     escuro:{bg:['#46691D','#23390D'],brilho:'rgba(150,200,70,.30)',ink:'#fff',barra:'#F07F1A',barraTxt:'#fff',mes:'#F7902F',linha:'rgba(255,255,255,.85)',logo:{},icone:{}},
     claro:{bg:'#D8DCD0',cartao:'#D5D9CC',ink:'#2F4A12',barra:'#F07F1A',barraTxt:'#fff',mes:'#F07F1A',linha:'#2F4A12',logo:{'#89be30':'#6FA31F'},icone:{'#89be30':'#6FA31F'}}},
@@ -22,5 +26,7 @@ export const MARCAS={
     claro:{bg:'#D6DBE4',cartao:'#D2D8E2',ink:'#1A2F6B',barra:'#4F93EC',barraTxt:'#fff',mes:'#3F82DC',linha:'#1A2F6B',logo:{'#4f93ec':'#1A2F6B'},icone:{'#4f93ec':'#3F82DC'}}}
 };
 export const GRUPO=['interplan','amax','dearo','amoreterno'];
+/* Artes em que Interplan e Interpet saem separadas */
+export const SEPARADAS=['interplan','interpet','amax','dearo','amoreterno'],SO_INTERPLAN={interplan:'Interplan'};
 export const MESES=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
 export const DIAS=[31,29,31,30,31,30,31,31,30,31,30,31];
